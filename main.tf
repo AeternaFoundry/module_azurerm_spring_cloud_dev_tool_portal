@@ -16,5 +16,15 @@ resource "azurerm_spring_cloud_dev_tool_portal" "spring_cloud_dev_tool_portals" 
       scope         = sso.value.scope
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
