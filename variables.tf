@@ -45,7 +45,7 @@ EOT
         contains(["default"], v.name)
       )
     ])
-    error_message = "must be one of: default"
+    error_message = "must be one of: \"default\""
   }
   validation {
     condition = alltrue([
